@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: gold_ft_movies
+    description: "Fato principal de filmes. Grão: uma linha por filme."
+    columns:
+      - name: movie_key
+        description: "Chave do filme baseada no ID da TMDB."
+        tests:
+          - not_null
+          - unique
+
+      - name: release_date_key
+        description: "Data de lançamento usada para ligação com a dimensão de datas."
+
+      - name: budget
+        description: "Orçamento do filme."
+
+      - name: revenue
+        description: "Receita do filme."
+
+      - name: profit
+        description: "Receita menos orçamento."
+
+  - name: gold_dm_movie
+    description: "Dimensão descritiva de filmes."
+
+  - name: gold_dm_date
+    description: "Dimensão calendário derivada das datas de lançamento."
+
+  - name: gold_dm_genre
+    description: "Dimensão de gêneros."
+
+  - name: gold_movie_genres
+    description: "Tabela de relacionamento N:N entre filmes e gêneros."
+
+  - name: gold_ft_movie_reviews
+    description: "Fato de reviews. Grão: uma linha por review."
+
+  - name: gold_dm_company
+    description: "Dimensão de produtoras."
+
+  - name: gold_movie_companies
+    description: "Tabela de relacionamento N:N entre filmes e produtoras."
+
+  - name: gold_dm_language
+    description: "Dimensão de idiomas."
+
+  - name: gold_movie_languages
+    description: "Tabela de relacionamento N:N entre filmes e idiomas."

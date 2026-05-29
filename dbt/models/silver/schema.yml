@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: silver_movies
+    description: "Base tratada de filmes retornados pelo endpoint /discover/movie."
+    columns:
+      - name: movie_id_tmdb
+        description: "ID do filme na TMDB."
+        tests:
+          - not_null
+          - unique
+
+  - name: silver_movie_details
+    description: "Base tratada de detalhes dos filmes retornados pelo endpoint /movie/{movie_id}."
+    columns:
+      - name: movie_id_tmdb
+        description: "ID do filme na TMDB."
+        tests:
+          - not_null
+          - unique
+
+  - name: silver_genres
+    description: "Tabela de referência de gêneros de filmes."
+    columns:
+      - name: genre_id_tmdb
+        tests:
+          - not_null
+          - unique
+
+  - name: silver_movie_reviews
+    description: "Reviews tratadas no grão de uma review por linha."
+    columns:
+      - name: review_id
+        tests:
+          - not_null
+          - unique
+
+  - name: silver_production_companies
+    description: "Produtoras extraídas do array production_companies."
+
+  - name: silver_movie_companies
+    description: "Relação entre filmes e produtoras."
+
+  - name: silver_spoken_languages
+    description: "Idiomas falados extraídos do array spoken_languages."
+
+  - name: silver_movie_languages
+    description: "Relação entre filmes e idiomas falados."

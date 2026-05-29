@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: tmdb-data-pipeline-497717
+    schema: bronze
+    tables:
+      - name: movies
+        description: "Tabela externa bronze com filmes retornados pelo endpoint /discover/movie."
+
+      - name: movie_details
+        description: "Tabela externa bronze com detalhes dos filmes retornados pelo endpoint /movie/{movie_id}."
+
+      - name: movie_reviews
+        description: "Tabela externa bronze com reviews dos filmes retornadas pelo endpoint /movie/{movie_id}/reviews."
+
+      - name: genres
+        description: "Tabela externa bronze com gêneros retornados pelo endpoint /genre/movie/list."

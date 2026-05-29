@@ -1,0 +1,22 @@
+name: 'tmdb_movies'
+version: '1.0.0'
+config-version: 2
+
+profile: 'tmdb_movies'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+models:
+  tmdb_movies:
+    +enabled: true
+
+    silver:
+      +enabled: true
+      +materialized: table
+      +schema: silver
+
+    gold:
+      +enabled: true
+      +materialized: view
+      +schema: gold
