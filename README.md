@@ -115,7 +115,7 @@ TMDB/
 ├── README.md
 ├── requirements.txt
 ├── constraints.txt
-├── .env.example
+├── .env
 ├── .gitignore
 │
 ├── scripts/
@@ -131,7 +131,7 @@ TMDB/
 │
 └── dbt/
     ├── dbt_project.yml
-    ├── profiles.yml.example
+    ├── profiles.yml
     ├── macros/
     │   └── generate_schema_name.sql
     │
@@ -265,7 +265,7 @@ Python 3.12
 
 ### 9.3. Variáveis de ambiente
 
-Crie um arquivo `.env` na raiz do projeto com base no `.env.example`.
+Crie um arquivo `.env` na raiz do projeto com base no `.env`.
 
 Exemplo:
 
