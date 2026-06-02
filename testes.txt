@@ -1,0 +1,138 @@
+Comandos para leitura do Parquet
+
+extract_genres.py
+
+python - <<'PY'
+import pandas as pd
+from pathlib import Path
+
+files = list(Path("data/local_output/genres").glob("extraction_date=*/movie_genres.parquet"))
+
+print("Arquivos encontrados:", len(files))
+
+df = pd.concat([pd.read_parquet(file) for file in files], ignore_index=True)
+
+print(df.head())
+print(df.dtypes)
+print("Total de linhas:", len(df))
+PY
+
+
+—————————————————————————————————————————————————
+
+extract_discover_movies.py
+
+python - <<'PY'
+import pandas as pd
+from pathlib import Path
+
+files = list(Path("data/local_output/movies").glob("extraction_date=*/discover_movie_page_*.parquet"))
+
+print("Arquivos encontrados:", len(files))
+
+df = pd.concat([pd.read_parquet(file) for file in files], ignore_index=True)
+
+print(df.head())
+print("Total de linhas:", len(df))
+print("Filmes únicos:", df["movie_id_tmdb"].nunique())
+PY
+
+
+—————————————————————————————————————————————————
+
+extract_movie_details.py
+
+python - <<'PY'
+import pandas as pd
+from pathlib import Path
+
+files = list(Path("data/local_output/movie_details").glob("extraction_date=*/movie_details_batch_*.parquet"))
+
+print("Arquivos encontrados:", len(files))
+
+df = pd.concat([pd.read_parquet(file) for file in files], ignore_index=True)
+
+print(df[["movie_id_tmdb", "title", "budget", "revenue", "runtime"]].head())
+print("Total de linhas:", len(df))
+print("Filmes únicos:", df["movie_id_tmdb"].nunique())
+PY
+
+
+—————————————————————————————————————————————————
+
+extract_movie_reviews.py
+
+python - <<'PY'
+import pandas as pd
+from pathlib import Path
+
+files = list(Path("data/local_output/movie_reviews").glob("extraction_date=*/movie_reviews_batch_*.parquet"))
+
+print("Arquivos encontrados:", len(files))
+
+if files:
+    df = pd.concat([pd.read_parquet(file) for file in files], ignore_index=True)
+
+    print(df[[
+        "review_id",
+        "movie_id_tmdb",
+        "author",
+        "author_rating",
+        "created_at",
+        "url"
+    ]].head())
+
+    print("Total de linhas:", len(df))
+    print("Reviews únicas:", df["review_id"].nunique())
+    print("Filmes com reviews:", df["movie_id_tmdb"].nunique())
+else:
+    print("Nenhum arquivo encontrado.")
+PY
+
+
+—————————————————————————————————————————————————
+
+upload_to_gcs.py
+
+python -u scripts/upload_to_gcs.py --dry-run
+
+
+—————————————————————————————————————————————————
+
+Teste do bucket
+
+python - <<'PY'
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+from google.cloud import storage
+
+env_path = Path.cwd() / ".env"
+
+print("Lendo .env em:", env_path)
+print("Arquivo .env existe?", env_path.exists())
+
+load_dotenv(dotenv_path=env_path, override=True)
+
+project_id = os.getenv("GCP_PROJECT_ID")
+bucket_name = os.getenv("GCS_BUCKET_NAME")
+
+print("Projeto:", project_id)
+print("Bucket:", bucket_name)
+
+client = storage.Client(project=project_id)
+bucket = client.bucket(bucket_name)
+
+print("Bucket existe?", bucket.exists())
+PY
+
+
+—————————————————————————————————————————————————
+
+Teste de conexão do dbt
+
+cd /Users/sollucao/Downloads/TMDB/dbt
+
+rm -rf target logs
+
+dbt debug --profiles-dir .
